@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+data/sessions/
+data/traces/
+data/todos/
+data/demo_runs/
+*.tmp
+*.egg-info/
+.pytest_cache/
