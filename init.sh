@@ -51,8 +51,15 @@ if [[ ! -f .venv/.mini-agent-installed || pyproject.toml -nt .venv/.mini-agent-i
 fi
 
 if [[ $mode == --test ]]; then
-  unset LLM_API_KEY
-  export PYTHON_DOTENV_DISABLED=1
-  exec "$python" -m pytest -q "$@"
+  # WSL may launch Windows Python without forwarding Bash environment changes.
+  exec "$python" -c '
+import os
+import sys
+
+os.environ.pop("LLM_API_KEY", None)
+os.environ["PYTHON_DOTENV_DISABLED"] = "1"
+import pytest
+sys.exit(pytest.main(["-q", *sys.argv[1:]]))
+' "$@"
 fi
 exec "$python" -m mini_agent.cli "$@"

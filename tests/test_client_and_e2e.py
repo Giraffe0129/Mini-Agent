@@ -79,6 +79,7 @@ def test_openai_auth_failure_is_not_retried(monkeypatch):
 
 
 def test_openai_missing_key_is_clear(monkeypatch):
+    monkeypatch.setattr("mini_agent.llm.openai_client.load_dotenv", lambda: False)
     monkeypatch.delenv("LLM_API_KEY", raising=False)
     with pytest.raises(ValueError, match="LLM_API_KEY"):
         OpenAILLMClient()
